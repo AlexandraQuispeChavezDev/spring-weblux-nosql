@@ -1,13 +1,13 @@
 server:
-  port: 8081
+  port: 8083
 
 spring:
   application:
     name: spring-webflux-nosql
   data:
     mongodb:
-      database: DATABASE_MONGODB
-      uri: URL_MONDODB_ATALAS
+      database: db_Alexandra
+      uri: mongodb+srv://alexandraquispe_db_user:N2r1w6p5MS4lhoJn@cluster0.lvhrqnx.mongodb.net/?appName=Cluster0
 
 springdoc:
   api-docs:
