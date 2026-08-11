@@ -4,10 +4,8 @@ server:
 spring:
   application:
     name: spring-webflux-nosql
-  data:
-    mongodb:
-      database: db_Alexandra
-      uri: mongodb+srv://alexandraquispe_db_user:N2r1w6p5MS4lhoJn@cluster0.lvhrqnx.mongodb.net/?appName=Cluster0
+  profiles:
+    active: cloud   # Cambiar a "local" para usar MongoDB local
 
 springdoc:
   api-docs:
@@ -16,3 +14,25 @@ springdoc:
   swagger-ui:
     enabled: true
     path: /swagger-ui.html
+
+---
+# Perfil CLOUD - MongoDB Atlas
+spring:
+  config:
+    activate:
+      on-profile: cloud
+  data:
+    mongodb:
+      database: database_cloud
+      uri: mongodb+srv://alexandraquispe_db_user:N2r1w6p5MS4lhoJn@cluster0.lvhrqnx.mongodb.net/?appName=Cluster0
+
+---
+# Perfil LOCAL - MongoDB Docker (alexandraquispe/mongodb:8)
+spring:
+  config:
+    activate:
+      on-profile: local
+  data:
+    mongodb:
+      database: database_local
+      uri: mongodb://admin:admin12345@localhost:27017/?authSource=admin
